@@ -1,0 +1,35 @@
+{% extends 'main/base.html' %}
+{% load static %}
+{% block page-top-bar %}{% endblock page-top-bar %}
+{% block pg %} Library Management System {% endblock pg %}
+{% block internalcss %}
+<style>
+ .profile-pic{
+   height:40px;
+   width:40px;
+
+   img{
+      height:inherit;
+      width:inherit;
+      border-radius: 50px;
+      object-fit: cover;
+      margin-top:6px;
+      margin-left:1px;
+    }
+  }
+  .btnL{
+    margin-top:12px;
+    margin-right:2px
+  }
+ </style>
+{% endblock internalcss%}
+{% block messages %}
+<div class="d-flex gap-2">
+ <a class="profile-pic" href="{% url 'main:profile'%}">
+   <img src="{% static 'main/assets/profiledefault/images.png' %}" alt="{{request.user.username}}">
+ </a>
+ <a class="btnL" href="{% url 'main:logout'%}">
+   <i class="fas fa-sign-out-alt"></i> 
+ </a>
+</div>
+{% endblock messages %}

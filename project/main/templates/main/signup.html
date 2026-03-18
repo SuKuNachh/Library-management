@@ -1,0 +1,109 @@
+{% extends 'main/base.html' %}
+
+{% block title %} Signup|LMS {% endblock title %}
+
+{% block internalcss %}
+<style>
+   .login-form{
+    max-width: 600px;
+    margin-left: 15%;
+    margin-top:6%;
+   }
+   .password-input{
+     position:relative;
+
+     i{
+      position:absolute;
+      right:10px;
+    }
+     #eyeSlashBtn{
+      display:none;
+     }
+   }
+   .message-warning{
+     color: yellow;
+   }
+   .message-error{
+     color: red;
+   }
+   .message-success{
+     color: green;
+   }
+
+</style>
+{% endblock internalcss %}
+
+{% block sidebar %}{% endblock sidebar%}
+
+{% block page-top-bar %}{% endblock page-top-bar %}
+
+{% block messages %}
+
+{% if messages %}
+    {% for message in messages %}
+      <div class="message-{{ message.tags }}">
+        {{ message }}
+      </div> 
+    {% endfor %}
+{% endif %}
+
+{% endblock messages%}
+
+{% block content %}
+<div class="container">
+ <form class="login-form" method="post">
+ {% csrf_token %}
+  <h4 class="my-4">Signup Form</h4>
+  <div class="mb-3">
+    <label for="username" class="form-label">Username</label>
+    <input type="text" class="form-control" id="username" value="{{old_data.username}}" name="username" aria-describedby="usernameHelp" required>
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" class="form-control" id="email" value="{{old_data.email}} "name="email" aria-describedby="emailHelp" required>
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <div class="password-input d-flex align-items-center" >
+    <input type="password" class="form-control" name="password" id="password" required>
+    <i id="eyeBtn" class="fa fa-eye"></i>
+    <i id="eyeSlashBtn" class="fa fa-eye-slash"></i>
+    </div>
+  </div>
+    <div class="mb-3">
+    <label for="confirmpassword" class="form-label">Confirm Password</label>
+    <div class="password-input d-flex align-items-center" >
+    <input type="password" class="form-control" name="confirm_password" id="confirm_password" required>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary">Signup</button> <a href="{% url 'main:login'%}">Already a user</a>
+ </form>
+</div>
+{% endblock content %}
+
+{% block internaljs %}
+   
+   <script>
+      const eyeBtnE1 = document.getElementById("eyeBtn")
+      const eyeSlashBtnE1 = document.getElementById("eyeSlashBtn")
+      const passwordInput1 = document.getElementById("password")
+      eyeBtnE1.addEventListener('click', () =>{
+        
+        if (passwordInput1.type === 'password') {
+           passwordInput1.type = 'text';
+           eyeBtnE1.style.display="none"
+           eyeSlashBtnE1.style.display = "block"
+        }
+      })
+
+     eyeSlashBtnE1.addEventListener('click', ()=>{
+      console.log("clickef")
+       if (passwordInput1.type === 'text') {
+          passwordInput1.type = 'password';
+          eyeSlashBtnE1.style.display = "none"
+          eyeBtnE1.style.display = "block"
+        }
+     })
+   </script>
+
+{% endblock internaljs %}

@@ -1,0 +1,159 @@
+{% extends 'main/base.html' %}
+
+{% block title %}
+
+{% load static %}
+
+{{request.user.username}} | Profile
+
+{% endblock title %}
+
+{% block page_name %}
+   {% if request.user.first_name %}
+      {{ request.user.first_name }} | Profile
+   {% else %}
+     {{ request.user.username }} | Profile
+   {% endif %}
+   
+{% endblock page_name %}
+{% block internalcss %}
+     <style>
+  .btnL{
+    margin-top:12px;
+    margin-right:2px
+  }
+        .profile-info{
+            body {
+    background: rgb(99, 39, 120)
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: #BA68C8
+}
+
+.profile-button {
+    background: rgb(99, 39, 120);
+    box-shadow: none;
+    border: none
+}
+
+.profile-button:hover {
+    background: #682773
+}
+
+.profile-button:focus {
+    background: #682773;
+    box-shadow: none
+}
+
+.profile-button:active {
+    background: #682773;
+    box-shadow: none
+}
+
+.back:hover {
+    color: #682773;
+    cursor: pointer
+}
+
+.labels {
+    font-size: 11px
+}
+
+.add-experience:hover {
+    background: #BA68C8;
+    color: #fff;
+    cursor: pointer;
+    border: solid 1px #BA68C8
+}
+
+        }
+   .message-warning{
+     color: yellow;
+   }
+   .message-error{
+     color: red;
+   }
+   .message-success{
+     color: green;
+   }
+     </style>
+{% endblock internalcss %}
+{% block content %}
+<div  class="profile-info">
+    <div class="container rounded bg-white mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-3 border-right">
+            <div class="d-flex flex-column align-items-center text-center p-3 py-5">
+            {% if request.user.profile.image %}
+             <img class="rounded-circle mt-5" width="150px" src="{{ request.user.profile.image.url }}" alt="user image">
+             {% else %}
+            <img class="rounded-circle mt-5" width="150px" src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg">
+            <form action="{% url 'main:profile_pic_upload' %}" method ="post" enctype="multipart/form-data">
+               {% csrf_token %}
+               <input type="file" name="profile_img" id="profile_img">
+               <button class="btn btn-primary">Upload</button>
+            </form>
+            {% endif %}
+            <span class="font-weight-bold">
+              {% if request.user.first_name %}
+               {{ request.user.first_name }} | Profile {% if request.user.profile.is_librarian %}
+               | Librarian
+               {% endif %}
+              {% else %}
+               {{ request.user.username }} | Profile {% if request.user.profile.is_librarian %}
+               | Librarian
+               {% endif %}
+              {% endif %}
+            
+            </span><span class="text-black-50">
+                {% if request.user.email %}
+                  {{ request.user.email }}
+                {% else %}
+                   please add email
+                {% endif %}
+            
+            </span><span> </span></div>
+        </div>
+        <div class="col-md-5 border-right">
+            <div class="p-3 py-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="text-right">Profile Info</h4>
+                </div>
+                <form action="" method="post" >
+                   {% csrf_token %}
+                 <div class="row mt-2">
+                
+                    <div class="col-md-6"><label class="labels">Name</label><input minlength="2" name="first_name" type="text" class="form-control" placeholder="{% if request.user.first_name %}{{ request.user.first_name }}{% else %} Add first name {% endif %}" value=""></div>
+                    <div class="col-md-6"><label class="labels">Surname</label><input minlength="2" name="last_name" type="text" class="form-control" placeholder="{% if request.user.last_name %}{{ request.user.last_name }}{% else %} Add last name {% endif %}" value=""></div>
+                 </div>
+                 <div class="row mt-3">
+                    <div class="col-md-12"><label class="labels">Mobile Number</label><input name="mobile_number" type="text" class="form-control" placeholder="{% if request.user.profile.mobile_number %}{{ request.user.profile.mobile_number }}{% else %} Add mobile number {% endif %}" value=""></div>
+                 </div>
+                 <button class="btn btn-primary mt-3">
+                   update
+                 </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</div>
+{% endblock content %}
+{% block messages %}
+<div class="d-flex gap-2 align-items-ceneter">
+  <a class="btnL" href="{% url 'main:logout'%}">
+   <i class="fas fa-sign-out-alt"></i> 
+  </a>
+ {% if messages %}
+    {% for message in messages %}
+      <div class="message-{{ message.tags }} mt-2">
+        {{ message }}
+      </div> 
+    {% endfor %}
+ {% endif %}
+</div>
+{% endblock messages %}
